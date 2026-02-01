@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="la">
+<head>
+<meta charset="UTF-8">
+<title>Templum Pactum</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  background: #000;
+  overflow: hidden;
+  font-family: "Times New Roman", serif;
+}
+
+/* ARKAPLAN */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(circle at 25% 20%, rgba(120,0,0,0.18), transparent 45%),
+    radial-gradient(circle at 75% 80%, rgba(120,0,0,0.18), transparent 45%);
+  z-index: 0;
+}
+
+/* SİS */
+.fog {
+  position: absolute;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(200,200,200,0.05), transparent 60%);
+  animation: fogMove 50s linear infinite;
+  z-index: 1;
+}
+
+@keyframes fogMove {
+  from { transform: translate(0,0); }
+  to { transform: translate(-40%,-25%); }
+}
+
+/* KIVILCIMLAR */
+.embers {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(circle, rgba(255,80,0,0.15) 1px, transparent 2px);
+  background-size: 120px 120px;
+  animation: embers 20s linear infinite;
+  z-index: 2;
+}
+
+@keyframes embers {
+  from { background-position: 0 0; }
+  to { background-position: 0 -500px; }
+}
+
+/* MERKEZ */
+.center {
+  position: relative;
+  z-index: 3;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 90px;
+}
+
+/* ANA RESİM */
+.avatar {
+  width: 320px;
+  animation: float 6s ease-in-out infinite;
+  filter: drop-shadow(0 0 40px rgba(255,0,0,0.7));
+}
+
+/* YAN RESİMLER */
+.side {
+  width: 180px;
+  opacity: 0.9;
+  animation: sideFloat 8s ease-in-out infinite;
+  filter: drop-shadow(0 0 25px rgba(150,0,0,0.6));
+}
+
+@keyframes float {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-18px); }
+}
+
+@keyframes sideFloat {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+/* PARILDAYAN YAZI */
+.text {
+  position: absolute;
+  bottom: 12%;
+  text-align: center;
+  color: #7b0000;
+  font-size: 22px;
+  letter-spacing: 3px;
+  animation: glow 2.8s ease-in-out infinite;
+}
+
+@keyframes glow {
+  0%,100% {
+    text-shadow:
+      0 0 10px rgba(255,0,0,0.6),
+      0 0 25px rgba(255,0,0,0.4);
+  }
+  50% {
+    text-shadow:
+      0 0 25px rgba(255,0,0,0.9),
+      0 0 50px rgba(255,0,0,0.7);
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="fog"></div>
+<div class="embers"></div>
+
+<div class="center">
+  <img src="1.png" class="side" alt="Left Baphomet">
+  <img src="cyxares.png" class="avatar" alt="Center Image">
+  <img src="2.png" class="side" alt="Right Baphomet">
+
+  <div class="text">
+    <p><i>Pactum sub nocte sancitum est.</i></p>
+    <p><i>Fortuna ad signum inclinatur.</i></p>
+  </div>
+</div>
+
+</body>
+</html>
